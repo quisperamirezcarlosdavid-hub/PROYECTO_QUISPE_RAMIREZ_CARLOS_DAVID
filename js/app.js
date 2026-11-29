@@ -1,27 +1,26 @@
-// Portada de cada producto: imagen SVG dibujada con código
-function portada(tipo, c, fondo) {
-  const r = (x, y, w, h, o = 1) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" opacity="${o}"/>`;
-  const v = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fondo}"/>`;
-  let d = "";
-  if (tipo === "casa") d = `<polygon points="200,60 330,150 70,150" fill="${c}"/>` + r(95, 150, 210, 110, .85) + v(180, 195, 40, 65) + v(115, 175, 40, 35) + v(245, 175, 40, 35);
-  if (tipo === "oficina") d = r(60, 110, 280, 130) + v(80, 135, 70, 50) + v(165, 135, 70, 50) + v(255, 150, 60, 90) + r(50, 240, 300, 12, .6);
-  if (tipo === "cerco") for (let i = 0; i < 6; i++) { d += r(50 + i * 62, 90, 18, 170); for (let j = 0; j < 4 && i < 5; j++) d += r(68 + i * 62, 110 + j * 38, 44, 32, .6); }
-  if (tipo === "techo") { for (let i = 0; i < 4; i++) d += r(60, 100 + i * 36, 280, 26, 1 - i * .15); d += r(60, 250, 280, 10); }
-  if (tipo === "caseta") d = r(130, 70, 140, 22) + r(140, 92, 120, 168, .85) + v(155, 110, 90, 55) + v(180, 185, 40, 75);
-  if (tipo === "columnas") for (let i = 0; i < 4; i++) d += r(80 + i * 70, 80, 34, 180, .95 - i * .12) + r(72 + i * 70, 70, 50, 14);
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="${fondo}"/>${r(0, 260, 400, 40, .25)}${d}</svg>`;
-  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
-}
+// Fotos reales con licencia libre (Wikimedia Commons / Flickr)
+const wiki = (ruta, archivo) => `https://upload.wikimedia.org/wikipedia/commons/thumb/${ruta}/${archivo}/960px-${archivo}`;
 
 // Lista de productos de Prefabricados PC
 const productos = [
-  { nombre: "Casa prefabricada", detalle: "Vivienda de 36 m² con 2 ambientes, techo y puerta.", precio: "Desde S/ 8,500", img: portada("casa", "#2f6f4f", "#cfe8d8") },
-  { nombre: "Módulo de oficina", detalle: "Ideal para obras y negocios, con ventanas y puerta.", precio: "Desde S/ 5,200", img: portada("oficina", "#24507a", "#d4e4f4") },
-  { nombre: "Cerco de concreto", detalle: "Placas y columnas prefabricadas por metro lineal.", precio: "Desde S/ 120 / ml", img: portada("cerco", "#7a5a24", "#f1e3c8") },
-  { nombre: "Loza para techo", detalle: "Viguetas y placas listas para techar rápido.", precio: "Desde S/ 95 / m²", img: portada("techo", "#6b2f4f", "#f1d6e3") },
-  { nombre: "Caseta de seguridad", detalle: "Caseta individual con ventana panorámica.", precio: "Desde S/ 2,800", img: portada("caseta", "#3d3d3d", "#e3e3e3") },
-  { nombre: "Columnas de concreto", detalle: "Columnas reforzadas de 2.4 m para cercos y naves.", precio: "Desde S/ 65 / unidad", img: portada("columnas", "#8a3b12", "#f6dccb") }
+  { nombre: "Casa prefabricada", detalle: "Vivienda de madera y paneles, lista en pocos días.", precio: "Desde S/ 8,500", img: wiki("3/38", "Bolinas_House_%28117275921%29.jpeg") },
+  { nombre: "Módulo de oficina", detalle: "Contenedores acondicionados para obras y negocios.", precio: "Desde S/ 5,200", img: wiki("3/3f", "Container_offices_01.jpg") },
+  { nombre: "Cerco de concreto", detalle: "Placas y columnas prefabricadas por metro lineal.", precio: "Desde S/ 120 / ml", img: "https://live.staticflickr.com/8375/8589751666_cbf84112ee_b.jpg" },
+  { nombre: "Loza aligerada", detalle: "Placas alveolares listas para techar rápido.", precio: "Desde S/ 95 / m²", img: wiki("d/d7", "Hollow_core_slabs.jpg") },
+  { nombre: "Caseta de seguridad", detalle: "Caseta individual con ventana panorámica.", precio: "Desde S/ 2,800", img: wiki("b/be", "Guard_booth_outside_the_South_African_High_Commission_in_Canberra_December_2013.jpg") },
+  { nombre: "Placas de concreto", detalle: "Placas reforzadas para muros, cercos y naves.", precio: "Desde S/ 65 / unidad", img: wiki("a/aa", "Concrete_slabs_balancing_a_crane.jpg") }
 ];
+
+// Créditos de las fotos (requeridos por la licencia Creative Commons)
+const creditos = [
+  ["Casa", "Patrick Piemonte", "CC BY-SA 3.0", "https://commons.wikimedia.org/w/index.php?curid=82649978"],
+  ["Oficina", "Immanuel Giel", "CC BY-SA 4.0", "https://commons.wikimedia.org/w/index.php?curid=71869226"],
+  ["Cerco", "Armcon Precast", "CC BY 2.0", "https://www.flickr.com/photos/armconprecast/8589751666"],
+  ["Loza", "Elie Malti", "CC BY-SA 4.0", "https://commons.wikimedia.org/w/index.php?curid=36333326"],
+  ["Caseta", "Nick-D", "CC BY-SA 3.0", "https://commons.wikimedia.org/w/index.php?curid=30411016"],
+  ["Placas", "JIP", "CC BY-SA 4.0", "https://commons.wikimedia.org/w/index.php?curid=142371541"]
+];
+document.querySelector(".footer").innerHTML += `<p class="creditos">Fotos: ${creditos.map(c => `<a href="${c[3]}" target="_blank" rel="noopener">${c[0]} – ${c[1]} (${c[2]})</a>`).join(" · ")}</p>`;
 
 const lista = document.getElementById("lista-productos");
 const selector = document.getElementById("producto");
@@ -29,7 +28,7 @@ const selector = document.getElementById("producto");
 productos.forEach(p => {
   lista.innerHTML += `
     <article class="tarjeta">
-      <img src="${p.img}" alt="${p.nombre}">
+      <img src="${p.img}" alt="${p.nombre}" loading="lazy">
       <div class="tarjeta-cuerpo">
         <h3>${p.nombre}</h3>
         <p>${p.detalle}</p>
