@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prefabricados PC | Construcciones prefabricadas</title>
+  <meta name="description" content="Prefabricados PC: casas, módulos, cercos y lozas prefabricadas en Lima. Cotiza sin compromiso.">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header class="header">
+    <div class="contenedor nav">
+      <a href="#inicio" class="logo">Prefabricados <span>PC</span></a>
+      <nav>
+        <ul class="menu">
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#nosotros">Nosotros</a></li>
+          <li><a href="#productos">Productos</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="inicio" class="hero">
+      <div class="contenedor">
+        <h1>Construye rápido, seguro y a buen precio</h1>
+        <p>Fabricamos e instalamos estructuras prefabricadas de concreto y paneles para viviendas, negocios y obras.</p>
+        <a href="#productos" class="boton">Ver productos</a>
+      </div>
+    </section>
+
+    <section id="nosotros" class="seccion contenedor">
+      <h2>¿Por qué elegirnos?</h2>
+      <div class="beneficios">
+        <article><h3>Instalación rápida</h3><p>Armamos tu estructura en días, no en meses.</p></article>
+        <article><h3>Materiales de calidad</h3><p>Concreto vibrado y paneles resistentes a la humedad.</p></article>
+        <article><h3>Precios justos</h3><p>Cotización gratuita y facilidades de pago.</p></article>
+      </div>
+    </section>
+
+    <section id="productos" class="seccion fondo-gris">
+      <div class="contenedor">
+        <h2>Nuestros productos</h2>
+        <div class="tarjetas" id="lista-productos"></div>
+      </div>
+    </section>
+
+    <section id="contacto" class="seccion contenedor">
+      <h2>Solicita tu cotización</h2>
+      <form class="formulario" id="form-cotizar">
+        <input type="text" id="nombre" placeholder="Tu nombre" required>
+        <input type="tel" id="telefono" placeholder="Teléfono" required>
+        <select id="producto" required>
+          <option value="">Elige un producto</option>
+        </select>
+        <textarea id="mensaje" rows="4" placeholder="Cuéntanos qué necesitas"></textarea>
+        <button type="submit" class="boton">Enviar cotización</button>
+        <p id="respuesta" class="respuesta"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 Prefabricados PC — Huaycán, Lima, Perú</p>
+    <p>Proyecto de Carlos David Quispe Ramírez · Entorno de Desarrollo Web</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
